@@ -1,0 +1,3 @@
+ab_group,subscriptions_count,churned_subscriptions,avg_mrr,total_mrr,churn_rate_pct
+Control,2500,1790,2228.6824,5571706,71.6
+Treatment,2500,1738,2306.8164,5767041,69.52

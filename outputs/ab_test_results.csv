@@ -1,0 +1,8 @@
+metric,value
+control_churn_rate_pct,71.6
+treatment_churn_rate_pct,69.52
+churn_rate_difference_pp,2.08
+estimated_mrr_retained,119954.45
+t_statistic,1.6136
+p_value,0.1067
+statistically_significant_5pct,False

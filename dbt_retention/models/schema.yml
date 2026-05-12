@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: Cleaned account-level customer metadata.
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_subscriptions
+    description: Cleaned subscription lifecycle and revenue data.
+    columns:
+      - name: subscription_id
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+
+  - name: stg_feature_usage
+    description: Cleaned product usage event data.
+    columns:
+      - name: usage_id
+        tests:
+          - not_null
+          - unique
+      - name: subscription_id
+        tests:
+          - not_null
+
+  - name: stg_support_tickets
+    description: Cleaned support ticket data.
+    columns:
+      - name: ticket_id
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+
+  - name: stg_churn_events
+    description: Cleaned churn event data.
+    columns:
+      - name: churn_event_id
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+
+  - name: mart_retention_analytics
+    description: Final retention analytics mart for churn, revenue risk and Tableau reporting.
+    columns:
+      - name: subscription_id
+        tests:
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+      - name: subscription_status
+        tests:
+          - accepted_values:
+              values: ['Active', 'Ended']
+      - name: churn_status
+        tests:
+          - accepted_values:
+              values: ['Churned', 'Active / No Churn Event']

@@ -20,12 +20,13 @@ This project analyses multi-table SaaS customer data and demonstrates a complete
 8. [SQL Analysis](#sql-analysis)
 9. [A/B Testing](#ab-testing)
 10. [Airflow ETL Pipeline](#airflow-etl-pipeline)
-11. [Dagster Asset-Based Prototype](#dagster-asset-based-prototype)
-12. [Tableau Dashboard](#tableau-dashboard)
-13. [Key Insights](#key-insights)
-14. [Business Recommendations](#business-recommendations)
-15. [Tools Used](#tools-used)
-16. [Project Outcome](#project-outcome)
+11. [dbt Transformation Layer](#dbt-transformation-layer)
+12. [Dagster Asset-Based Prototype](#dagster-asset-based-prototype)
+13. [Tableau Dashboard](#tableau-dashboard)
+14. [Key Insights](#key-insights)
+15. [Business Recommendations](#business-recommendations)
+16. [Tools Used](#tools-used)
+17. [Project Outcome](#project-outcome)
 
 ---
 
@@ -361,6 +362,83 @@ This shows that the ETL pipeline was successfully executed in the Airflow UI usi
 
 ---
 
+## dbt Transformation Layer
+
+dbt was added as a SQL-based transformation layer to model cleaned B2B SaaS data into staging, intermediate and mart-level tables.
+
+The dbt layer makes the transformation process more modular, testable and closer to a modern analytics engineering workflow. It adds a structured SQL modelling layer between cleaned source data and the final retention analytics mart.
+
+The dbt project includes:
+
+```text
+Staging models:
+stg_accounts
+stg_subscriptions
+stg_feature_usage
+stg_support_tickets
+stg_churn_events
+
+Intermediate models:
+int_usage_summary
+int_support_summary
+int_churn_summary
+
+Mart model:
+mart_retention_analytics
+```
+
+The final dbt mart recreates the retention analytics layer used for churn analysis, revenue at risk monitoring and Tableau reporting.
+
+### dbt Model Structure
+
+The dbt workflow follows a clear layered structure:
+
+```text
+Cleaned source CSV files
+        ↓
+Staging models
+        ↓
+Intermediate aggregation models
+        ↓
+Final mart_retention_analytics model
+        ↓
+Dashboard and business analysis
+```
+
+This structure separates raw source preparation, intermediate business logic and final reporting output.
+
+### dbt Data Quality Testing
+
+dbt tests were added to validate key fields and business logic, including:
+
+- not null checks
+- unique key checks
+- accepted values checks
+- model-level documentation
+
+During testing, dbt identified duplicate `usage_id` values in the feature usage table. The staging model was updated using a `row_number()` deduplication strategy, after which the dbt tests were re-run successfully.
+
+This demonstrates a realistic data quality workflow where issues are detected, fixed and validated through automated tests.
+
+### dbt Duplicate Issue Detected
+
+![dbt Duplicate Issue](screenshots/dbt_test_duplicate_issue.png)
+
+### dbt Test Success
+
+![dbt Test Success](screenshots/dbt_test_success.png)
+
+### dbt Outcome
+
+The dbt extension improved the project by adding:
+
+- SQL-based transformation modelling
+- tested staging, intermediate and mart layers
+- automated data quality checks
+- clearer analytics engineering workflow
+- stronger alignment with modern data analyst and analytics engineer requirements
+
+---
 ## Dagster Asset-Based Prototype
 
 Dagster was added as a lightweight asset-based orchestration prototype.
